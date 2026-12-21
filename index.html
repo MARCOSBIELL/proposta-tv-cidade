@@ -103,7 +103,7 @@ h1,h2,h3{line-height:1.05;margin:0}
 .num-label{margin-top:6px;color:#bcd2f7;font-size:.94rem;font-weight:600}
 .numbers-note{padding:20px 0 0;color:#8fa9d8;font-size:.86rem;margin:0}
 
-/* ---------- TV AO VIVO (desenho de TV + tarja de notícias) ---------- */
+/* ---------- TV AO VIVO (desenho de TV; tarja real já vem no sinal) ---------- */
 .tv-live{margin:44px auto 0;max-width:940px}
 .tv-stage{position:relative;padding-top:96px}
 .tv-antenna{position:absolute;left:50%;top:96px;width:0;height:0;z-index:0}
@@ -114,6 +114,9 @@ h1,h2,h3{line-height:1.05;margin:0}
 .tv-frame{position:relative;z-index:1;background:linear-gradient(160deg,#22345c,#0a1730 55%,#060f22);border-radius:30px;padding:16px 16px 34px;box-shadow:0 34px 70px rgba(7,26,61,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 .tv-screen{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#04112c;cursor:pointer}
 .tv-screen video,.tv-screen .tv-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tv-screen .tv-poster{z-index:0}
+.tv-screen video{z-index:1;background:#000;display:block}
+.tv-screen.is-playing .tv-poster{display:none}
 .tv-screen::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 34%)}
 .tv-chin{position:absolute;left:0;right:0;bottom:7px;display:flex;align-items:center;justify-content:center;gap:8px;color:#c9dbfb;font-weight:800;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase}
 .tv-chin i{width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 10px #ff3b30}
@@ -126,19 +129,16 @@ h1,h2,h3{line-height:1.05;margin:0}
 .tv-play[hidden]{display:none}
 .tv-play .tv-play-btn{width:84px;height:84px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 38px rgba(0,0,0,.4)}
 .tv-play svg{width:36px;height:36px;margin-left:5px;color:#231a00}
-.tarja-bar{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;align-items:stretch;background:rgba(5,20,52,.94);border-top:3px solid var(--yellow);min-height:54px}
-.tarja-label{background:var(--yellow);color:#231a00;font-family:"Bebas Neue",sans-serif;font-size:1.45rem;letter-spacing:.05em;display:flex;align-items:center;padding:8px 18px;white-space:nowrap;text-transform:uppercase}
-.tarja-viewport{overflow:hidden;display:flex;align-items:center;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.tarja-track{display:flex;white-space:nowrap;animation:tarjaScroll 26s linear infinite;will-change:transform}
-.tv-live:hover .tarja-track{animation-play-state:paused}
-.tarja-track span{color:#fff;font-weight:700;font-size:1.12rem;padding-right:14px}
-.tarja-track b{color:var(--cyan)}
-@keyframes tarjaScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .tv-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;margin-top:26px}
 .tv-sound{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 24px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 12px 28px rgba(11,79,191,.28)}
 .tv-sound svg{width:21px;height:21px}
 .tv-status{color:var(--muted);font-weight:700;font-size:.96rem;display:flex;align-items:center;gap:9px}
 .tv-status i{width:10px;height:10px;border-radius:50%;background:#ff3b30;animation:tarjaPulse 1.6s ease-in-out infinite;flex:none}
+.tarja-pointer{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 0;max-width:72ch;text-align:left;background:rgba(255,193,7,.14);border:2px solid var(--yellow);border-radius:16px;padding:14px 18px;color:var(--ink);font-weight:700;font-size:1.02rem}
+.tarja-pointer .tarja-arrow{flex:none;width:42px;height:42px;border-radius:50%;background:var(--yellow);color:#231a00;display:flex;align-items:center;justify-content:center;animation:tarjaPoint 1.6s ease-in-out infinite}
+.tarja-pointer .tarja-arrow svg{width:22px;height:22px}
+@keyframes tarjaPoint{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.tarja-pointer .tarja-arrow{animation:none}}
 .tarja-caption{color:var(--muted);font-size:.96rem;margin:16px auto 0;max-width:72ch;text-align:center}
 
 /* ---------- SEÇÕES ---------- */
@@ -278,10 +278,6 @@ footer{background:var(--navy);color:#8fa9d8;border-top:1px solid rgba(255,255,25
   .tarja-chip{top:10px;left:10px;font-size:.72rem;padding:5px 10px}
   .tv-play .tv-play-btn{width:66px;height:66px}
   .tv-play{font-size:.95rem;gap:10px}
-  .tarja-bar{min-height:44px}
-  .tarja-label{font-size:1.1rem;padding:6px 12px}
-  .tarja-label-long{display:none}
-  .tarja-track span{font-size:.98rem}
   .tv-sound{width:100%;justify-content:center}
   .tv-status{justify-content:center;text-align:center}
   .frente{grid-template-columns:52px 1fr;gap:6px 16px}
@@ -295,7 +291,6 @@ footer{background:var(--navy);color:#8fa9d8;border-top:1px solid rgba(255,255,25
   .hero-ctas,.final-ctas,.plan .btn{display:none}
   .numbers.anim-ready:not(.in) .bar-fill{width:var(--w)}
   .numbers.anim-ready:not(.in) .donut-arc{stroke-dashoffset:0}
-  .tarja-track{animation:none}
   .tv-controls{display:none}
   section{padding:36px 0}
   .reveal{opacity:1;transform:none}
@@ -414,15 +409,6 @@ footer{background:var(--navy);color:#8fa9d8;border-top:1px solid rgba(255,255,25
               <span class="tv-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
               <span id="tvPlayLabel">Assistir à TV Cidade ao vivo</span>
             </button>
-            <div class="tarja-bar">
-              <div class="tarja-label">Tarja<span class="tarja-label-long">&nbsp;de notícias</span></div>
-              <div class="tarja-viewport" aria-label="Exemplo de frase na tarja de notícias: sua marca aqui, promoção da semana, aberto todos os dias, peça pelo WhatsApp.">
-                <div class="tarja-track" aria-hidden="true">
-                  <span><b>SUA MARCA AQUI</b> · Promoção da semana · Aberto todos os dias · Peça pelo WhatsApp · <b>SUA MARCA AQUI</b> · Promoção da semana · Aberto todos os dias · Peça pelo WhatsApp ·&nbsp;</span>
-                  <span><b>SUA MARCA AQUI</b> · Promoção da semana · Aberto todos os dias · Peça pelo WhatsApp · <b>SUA MARCA AQUI</b> · Promoção da semana · Aberto todos os dias · Peça pelo WhatsApp ·&nbsp;</span>
-                </div>
-              </div>
-            </div>
           </div>
           <div class="tv-chin" aria-hidden="true"><i></i>TV Cidade · Canal 9</div>
         </div>
@@ -436,7 +422,8 @@ footer{background:var(--navy);color:#8fa9d8;border-top:1px solid rgba(255,255,25
         </button>
         <span class="tv-status"><i></i><span id="tvStatus">TV Cidade ao vivo, agora — é essa programação que o seu cliente assiste.</span></span>
       </div>
-      <p class="tarja-caption">A TV acima está tocando a programação ao vivo da TV Cidade. É assim que a frase da sua marca aparece na tarja de notícias, passando na tela durante a programação.</p>
+      <p class="tarja-pointer"><span class="tarja-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span>Repare na <strong>tarja de notícias no rodapé da programação ao vivo</strong>, aqui em cima: é nela que a frase da sua marca passa na tela, durante a programação.</span></p>
+      <p class="tarja-caption">A TV acima está tocando a programação ao vivo da TV Cidade, com a tarja de notícias que já faz parte do sinal.</p>
     </div>
   </div>
 </section>
@@ -644,7 +631,7 @@ footer{background:var(--navy);color:#8fa9d8;border-top:1px solid rgba(255,255,25
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <script>
-// TV ao vivo dentro do desenho de TV (HLS), com a tarja de notícias por cima
+// TV ao vivo dentro do desenho de TV (HLS). A tarja de notícias já vem no sinal; nada é desenhado por cima.
 (function(){
   var SRC='https://video09.logicahost.com.br/tvcidade/tvcidade/playlist.m3u8';
   var video=document.getElementById('tvVideo');
@@ -662,9 +649,7 @@ footer{background:var(--navy);color:#8fa9d8;border-top:1px solid rgba(255,255,25
   function hidePlay(){ playBtn.hidden=true; }
 
   function attach(){
-    if(video.canPlayType('application/vnd.apple.mpegurl')){
-      video.src=SRC;
-    } else if(window.Hls && Hls.isSupported()){
+    if(window.Hls && Hls.isSupported()){
       hls=new Hls({liveSyncDurationCount:3,capLevelToPlayerSize:true});
       hls.loadSource(SRC);
       hls.attachMedia(video);
@@ -680,6 +665,8 @@ footer{background:var(--navy);color:#8fa9d8;border-top:1px solid rgba(255,255,25
           status.textContent='O sinal ao vivo está indisponível no momento. Toque na tela para tentar de novo.';
         }
       });
+    } else if(video.canPlayType('application/vnd.apple.mpegurl')){
+      video.src=SRC;
     } else {
       showPlay('Assistir à TV Cidade ao vivo');
       status.textContent='Seu navegador não reproduz o sinal ao vivo aqui. Toque para tentar.';
@@ -695,7 +682,7 @@ footer{background:var(--navy);color:#8fa9d8;border-top:1px solid rgba(255,255,25
   }
 
   video.addEventListener('playing',function(){
-    hidePlay(); retries=0;
+    hidePlay(); retries=0; screen.classList.add('is-playing');
     status.textContent='TV Cidade ao vivo, agora — é essa programação que o seu cliente assiste.';
   });
   video.addEventListener('waiting',function(){
